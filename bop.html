@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Support and troubleshooting for Bop, the iOS game.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#071a24" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <title>Bop Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --blue: #119fda;
+      --blue-dark: #075172;
+      --blue-soft: #e9f8fe;
+      --ink: #10202a;
+      --muted: #63717a;
+      --surface: #ffffff;
+      --page: #f7fcfe;
+      --line: #d7eaf2;
+      --red: #ff3345;
+      --shadow: 0 18px 50px rgba(7, 81, 114, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 280px;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 16%, rgba(17, 159, 218, 0.11) 0 3px, transparent 4px),
+        radial-gradient(circle at 92% 34%, rgba(255, 51, 69, 0.10) 0 3px, transparent 4px),
+        var(--page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--blue-dark);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 4px solid rgba(17, 159, 218, 0.35);
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(100% - 2rem, 980px);
+      margin-inline: auto;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 9vw, 7rem);
+      text-align: center;
+    }
+
+    .logo-frame {
+      display: grid;
+      width: min(70vw, 360px);
+      min-height: 180px;
+      margin: 0 auto 2rem;
+      place-items: center;
+      border-radius: 42px;
+      box-shadow: var(--shadow);
+    }
+
+    .logo {
+      display: block;
+      width: 88%;
+      height: auto;
+    }
+
+    .eyebrow,
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0.5rem 0 0.7rem;
+      font-size: clamp(2.7rem, 8vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: 0.85rem 1.7rem;
+      border: 3px solid var(--blue);
+      border-radius: 999px;
+      color: #ffffff;
+      background: var(--blue);
+      box-shadow: 0 9px 0 var(--blue-dark);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(3px);
+      box-shadow: 0 6px 0 var(--blue-dark);
+    }
+
+    .button:active {
+      transform: translateY(7px);
+      box-shadow: 0 2px 0 var(--blue-dark);
+    }
+
+    .button svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: currentColor;
+    }
+
+    .star {
+      position: absolute;
+      width: 34px;
+      aspect-ratio: 1;
+      background: var(--blue);
+      clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .star-one {
+      top: 14%;
+      left: 7%;
+      transform: rotate(14deg);
+    }
+
+    .star-two {
+      right: 8%;
+      bottom: 18%;
+      width: 25px;
+      background: var(--red);
+      transform: rotate(32deg);
+    }
+
+    main {
+      padding-bottom: 5rem;
+    }
+
+    .support-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      color: #ffffff;
+      background: var(--blue);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading p {
+      margin: 0.3rem 0 0;
+      opacity: 0.9;
+    }
+
+    .faq-list {
+      padding: 0 clamp(1.2rem, 4vw, 2.5rem);
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    details:last-child {
+      border-bottom: 0;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.45rem 0;
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 750;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      flex: 0 0 auto;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      content: "+";
+      font-size: 1.4rem;
+      line-height: 1.65rem;
+      text-align: center;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      max-width: 720px;
+      margin: -0.55rem 0 1.45rem;
+      color: var(--muted);
+    }
+
+    .contact-note {
+      margin: 2rem auto 0;
+      padding: 1.5rem;
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      text-align: center;
+    }
+
+    .contact-note h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.4rem;
+    }
+
+    .contact-note p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 0.25rem;
+    }
+
+    @media (max-width: 520px) {
+      .shell {
+        width: min(100% - 1.25rem, 980px);
+      }
+
+      .logo-frame {
+        min-height: 140px;
+        border-radius: 30px;
+      }
+
+      .button {
+        width: 100%;
+        font-size: 0.9rem;
+      }
+
+      .support-card {
+        border-radius: 24px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f5fbfe;
+        --muted: #afc0c9;
+        --surface: #0b222e;
+        --page: #061720;
+        --line: #1c4254;
+        --blue-soft: #10394b;
+        --blue-dark: #7dd9ff;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      }
+
+      .button {
+        color: #ffffff;
+        box-shadow: 0 9px 0 #075172;
+      }
+
+      .button:hover {
+        box-shadow: 0 6px 0 #075172;
+      }
+
+      .button:active {
+        box-shadow: 0 2px 0 #075172;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <span class="star star-one" aria-hidden="true"></span>
+    <span class="star star-two" aria-hidden="true"></span>
+    <div class="logo-frame">
+      <img class="logo" src="logo.png" width="908" height="610" alt="Bop">
+    </div>
+    <p class="tagline">Bounce &bull; Collect &bull; Survive</p>
+    <h1>Bop Support</h1>
+    <p class="intro">Need a hand? Find quick answers below or send an email and we’ll help you get back to bopping.</p>
+    <a class="button" href="mailto:codebyrob117@gmail.com?subject=Bop%20Support">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+      </svg>
+      Email support
+    </a>
+  </header>
+
+  <main class="shell">
+    <section class="support-card" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <p>Tap a question to reveal the answer.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How do I play Bop?</summary>
+          <p>Bounce, collect, and survive for as long as you can. Keep an eye on your remaining hearts and score while you play.</p>
+        </details>
+        <details>
+          <summary>Bop isn’t working as expected. What should I try?</summary>
+          <p>First, close and reopen the app. If the problem continues, restart your iPhone and make sure both iOS and Bop are up to date.</p>
+        </details>
+        <details>
+          <summary>Why isn’t my score or leaderboard updating?</summary>
+          <p>Check that your iPhone has an internet connection, then reopen Bop and try again. Updates can occasionally take a moment to appear.</p>
+        </details>
+        <details>
+          <summary>How do I report a bug?</summary>
+          <p>Email us with a description of what happened, the iPhone model and iOS version you use, and any steps that reliably reproduce the issue. A screenshot is helpful when available.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact-note" aria-labelledby="contact-title">
+      <h2 id="contact-title">Still stuck?</h2>
+      <p>Write to <a href="mailto:codebyrob117@gmail.com?subject=Bop%20Support">codebyrob117@gmail.com</a> and include as much detail as you can.</p>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <p>&copy; 2026 Bop. All rights reserved.</p>
+    <p><a href="mailto:codebyrob117@gmail.com?subject=Bop%20Support">Contact support</a></p>
+  </footer>
+</body>
+</html>
