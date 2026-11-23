@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Support and troubleshooting for Boolee, the iOS game.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b102d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="boolee-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="boolee-logo.png">
+  <title>Boolee Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --purple: #6336a4;
+      --purple-dark: #492479;
+      --purple-soft: #f1e7ff;
+      --ink: #251737;
+      --muted: #655573;
+      --surface: #ffffff;
+      --page: #faf6ff;
+      --line: #e5d8f3;
+      --red: #e98732;
+      --shadow: 0 18px 50px rgba(73, 36, 121, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 280px;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 16%, rgba(135, 84, 195, 0.11) 0 3px, transparent 4px),
+        radial-gradient(circle at 92% 34%, rgba(233, 135, 50, 0.10) 0 3px, transparent 4px),
+        var(--page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--purple-dark);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 4px solid rgba(135, 84, 195, 0.35);
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(100% - 2rem, 980px);
+      margin-inline: auto;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 9vw, 7rem);
+      text-align: center;
+    }
+
+    .logo-frame {
+      display: grid;
+      width: min(70vw, 360px);
+      min-height: 180px;
+      margin: 0 auto 2rem;
+      place-items: center;
+      border-radius: 42px;
+      box-shadow: var(--shadow);
+      background: var(--surface);
+    }
+
+    .logo {
+      display: block;
+      width: 88%;
+      height: auto;
+    }
+
+    .eyebrow,
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0.5rem 0 0.7rem;
+      font-size: clamp(2.7rem, 8vw, 5rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      padding: 0.85rem 1.7rem;
+      border: 3px solid var(--purple);
+      border-radius: 999px;
+      color: #ffffff;
+      background: var(--purple);
+      box-shadow: 0 9px 0 var(--purple-dark);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(3px);
+      box-shadow: 0 6px 0 var(--purple-dark);
+    }
+
+    .button:active {
+      transform: translateY(7px);
+      box-shadow: 0 2px 0 var(--purple-dark);
+    }
+
+    .button svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: currentColor;
+    }
+
+    .tile {
+      position: absolute;
+      width: 34px;
+      aspect-ratio: 1;
+      background: var(--purple);
+      border-radius: 25%;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .tile-one {
+      top: 14%;
+      left: 7%;
+      transform: rotate(14deg);
+    }
+
+    .tile-two {
+      right: 8%;
+      bottom: 18%;
+      width: 25px;
+      background: var(--red);
+      transform: rotate(32deg);
+    }
+
+    main {
+      padding-bottom: 5rem;
+    }
+
+    .support-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .section-heading {
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      color: #ffffff;
+      background: var(--purple);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading p {
+      margin: 0.3rem 0 0;
+      opacity: 0.9;
+    }
+
+    .faq-list {
+      padding: 0 clamp(1.2rem, 4vw, 2.5rem);
+    }
+
+    details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    details:last-child {
+      border-bottom: 0;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.45rem 0;
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 750;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      flex: 0 0 auto;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      color: var(--purple-dark);
+      background: var(--purple-soft);
+      content: "+";
+      font-size: 1.4rem;
+      line-height: 1.65rem;
+      text-align: center;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      max-width: 720px;
+      margin: -0.55rem 0 1.45rem;
+      color: var(--muted);
+    }
+
+    .contact-note {
+      margin: 2rem auto 0;
+      padding: 1.5rem;
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      text-align: center;
+    }
+
+    .contact-note h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.4rem;
+    }
+
+    .contact-note p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 0.25rem;
+    }
+
+    @media (max-width: 520px) {
+      .shell {
+        width: min(100% - 1.25rem, 980px);
+      }
+
+      .logo-frame {
+        min-height: 140px;
+        border-radius: 30px;
+      }
+
+      .button {
+        width: 100%;
+        font-size: 0.9rem;
+      }
+
+      .support-card {
+        border-radius: 24px;
+      }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #faf4ff;
+        --muted: #d2c0e3;
+        --surface: #271840;
+        --page: #1b102d;
+        --line: #4e3968;
+        --purple-soft: #43295f;
+        --purple-dark: #dcc0ff;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      }
+
+      .button {
+        color: #ffffff;
+        box-shadow: 0 9px 0 #492479;
+      }
+
+      .button:hover {
+        box-shadow: 0 6px 0 #492479;
+      }
+
+      .button:active {
+        box-shadow: 0 2px 0 #492479;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <span class="tile tile-one" aria-hidden="true"></span>
+    <span class="tile tile-two" aria-hidden="true"></span>
+    <div class="logo-frame">
+      <img class="logo" src="boolee-logo.png" width="720" height="248" alt="">
+    </div>
+    <p class="tagline">Cover one orange. Flip!</p>
+    <h1>Boolee Support</h1>
+    <p class="intro">Get help with Campaign, Daily Puzzle and Endless, or email us about a problem.</p>
+    <a class="button" href="mailto:codebyrob117@gmail.com?subject=Boolee%20Support">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+      </svg>
+      Email support
+    </a>
+  </header>
+
+  <main class="shell">
+    <section class="support-card" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <p>Tap a question to reveal the answer.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How do I play Boolee?</summary>
+          <p>Tap the board to move the stencil and use <strong>Rotate</strong> to turn it. The stencil must fit entirely on the board and cover exactly one orange tile. Press <strong>Flip</strong> to swap the colours of every covered tile. Use every stencil in the sequence to solve a Campaign or Daily puzzle. Tap the question mark in Campaign or Endless to open the tutorial.</p>
+        </details>
+        <details>
+          <summary>How do I defuse a bomb?</summary>
+          <p>Flipping a stamped tile arms a bomb. Cover that tile again with a legal flip within your next three moves to make it safe for the rest of the level. If the countdown reaches zero, the bomb destroys its tile and the surrounding tiles.</p>
+        </details>
+        <details>
+          <summary>How do lives and hints work?</summary>
+          <p>Tap the heart on the home screen to see your lives and when the next one will refill. If an ad is available, you can watch it to refill your lives. Campaign has one free hint each day. If you’ve used it, the hint button can offer a rewarded ad when one is available.</p>
+        </details>
+        <details>
+          <summary>What happens if the Daily Puzzle timer runs out?</summary>
+          <p>You have 20 seconds to finish the puzzle, and the timer keeps running if you leave. If a rewarded ad is available, you can watch it to retry the same puzzle with a fresh timer. Otherwise, come back for the next Daily Puzzle.</p>
+        </details>
+        <details>
+          <summary>How does Endless scoring work?</summary>
+          <p>Each stencil you place counts toward your score. Fill an entire row or column with orange tiles to clear it and make room for more moves. Open <strong>Leaderboard</strong> on the Endless results screen to compare scores in Game Center.</p>
+        </details>
+        <details>
+          <summary>Why isn’t my score on the leaderboard?</summary>
+          <p>Check your internet connection and make sure you’re signed in to Game Center in your iPhone settings. Reopen Boolee and try the leaderboard again.</p>
+        </details>
+        <details>
+          <summary>Why couldn’t I get an ad reward?</summary>
+          <p>Rewarded ads depend on your connection and ad availability. Wait for the ad to finish and close it when prompted. If the reward still doesn’t appear, email support. To report an inappropriate ad, use <strong>Settings › Report last ad</strong> when it’s available.</p>
+        </details>
+        <details>
+          <summary>How do I turn off sounds or vibrations?</summary>
+          <p>Open the gear icon on the home screen. Turn off <strong>Sound effects</strong> or <strong>Haptics</strong> in Settings.</p>
+        </details>
+        <details>
+          <summary>How do I report a bug?</summary>
+          <p>If Boolee isn’t working as expected, close and reopen the app and check for updates. If the problem continues, email support with the app version, your iPhone model, your iOS version, and the steps that led to the problem. Include the game mode or level number if you know it.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact-note" aria-labelledby="contact-title">
+      <h2 id="contact-title">Still stuck?</h2>
+      <p>Write to <a href="mailto:codebyrob117@gmail.com?subject=Boolee%20Support">codebyrob117@gmail.com</a> and include as much detail as you can.</p>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <p>&copy; 2026 Boolee. All rights reserved.</p>
+    <p><a href="boolee-privacy.html">Privacy policy</a></p>
+  </footer>
+</body>
+</html>
